@@ -373,8 +373,10 @@
       starBtn.classList.toggle("starred", nowStar);
     };
 
+    const escapedKw = current.blankKeyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const maskPattern = new RegExp(`${escapedKw}(?:\\s*[\\(（][^\\)）]*[\\)）])?`);
     const masked = current.csMeaning.replace(
-      current.blankKeyword,
+      maskPattern,
       `<span class="blank-slot-highlight">（ ？？？ ）</span>`
     );
     document.getElementById("blank-sentence").innerHTML = masked;
@@ -558,7 +560,8 @@
 
     document.getElementById("fc-meta").textContent = `${current.year} 年 · ${current.category}`;
     document.getElementById("fc-title").textContent = current.title;
-    document.getElementById("fc-story").textContent = current.story;
+    const fcStoryEl = document.getElementById("fc-story");
+    fcStoryEl.innerHTML = current.story + (current.diagram ? `<div style="margin-top:10px;">${current.diagram}</div>` : "");
 
     document.getElementById("fc-back-title").textContent = `${current.year} · ${current.title}`;
     document.getElementById("fc-ans").textContent = `正解：${current.options[current.answerIndex]}`;
